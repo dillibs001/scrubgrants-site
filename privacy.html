@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScrubGrants Privacy Notice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&family=Inter:wght@400;500&display=swap">
+<style>
+  /* Layout: a single reading column. A policy is read, not browsed. */
+  :root {
+    --forest: #1E3B22; --sage: #5F8959; --sage-deep: #44683F;
+    --gold: #E6A33A; --cream: #F8F3E8;
+    --ink: #17201A; --body: #414C42; --quiet: #79837A;
+    --paper: #FFFFFF; --line: #E3E7E1;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --cream: #1C1A14; --paper: #101511; --ink: #EFF2EE; --body: #B2BCB2;
+      --quiet: #828E83; --line: #272F28; --sage: #86B07E; --sage-deep: #96BF8E;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --cream: #1C1A14; --paper: #101511; --ink: #EFF2EE; --body: #B2BCB2;
+    --quiet: #828E83; --line: #272F28; --sage: #86B07E; --sage-deep: #96BF8E;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--body);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.68; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 {
+    font-family: Figtree, system-ui, sans-serif; color: var(--ink);
+    font-weight: 700; letter-spacing: -0.024em; line-height: 1.16;
+    text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 1.05rem; }
+  a { color: var(--sage-deep); text-underline-offset: 3px; }
+
+  .shell {
+    max-width: 680px; margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .top { background: var(--forest); }
+  .top .shell { padding-block: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand svg { width: 24px; height: 26px; }
+  .brand span { font-family: Figtree, sans-serif; font-weight: 700; font-size: 1.14rem; color: #fff; letter-spacing: -0.028em; }
+  .back { font-family: Figtree, sans-serif; font-weight: 600; font-size: .94rem; color: #E8F0E6; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+
+  main .shell { padding-block: 56px 70px; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.3rem); }
+  .intro { margin-top: 18px; font-size: 1.08rem; }
+  h2 {
+    font-size: 1.14rem; margin: 40px 0 10px;
+  }
+  h2::before { content: ""; display: block; width: 40px; height: 4px; background: var(--gold); border-radius: 2px; margin-bottom: 14px; }
+  .meta { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .95rem; color: var(--quiet); }
+  .flag { border-left: 3px solid var(--gold); padding-left: 16px; margin: 28px 0; font-size: .97rem; color: var(--quiet); }
+  footer { background: var(--forest); color: #AFC2AC; }
+  footer .shell { padding-block: 30px 42px; font-size: .92rem; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="shell">
+    <div class="brand">
+      <svg viewBox="0 0 64 68" aria-hidden="true">
+        <path d="M32 8 60 22 32 36 4 22 32 8Z" fill="#E6A33A"/>
+        <circle cx="32" cy="55" r="7" fill="#FFFFFF"/>
+      </svg>
+      <span>ScrubGrants</span>
+    </div>
+    <a class="back" href="index.html">Back to the site</a>
+  </div>
+</div>
+
+<main>
+  <div class="shell">
+    <h1>Privacy notice</h1>
+    <p class="intro">This is the same notice the bot shows you before you consent, reproduced here so you can read it before you start.</p>
+
+    <h2>What we collect</h2>
+    <p>Your registered name, qualification, MDCN folio number, registration type, your registration certificate, and your Telegram ID.</p>
+
+    <h2>Why</h2>
+    <p>To confirm you are a registered Nigerian MBBS or BDS doctor before giving access to the community.</p>
+
+    <h2>Who sees your certificate</h2>
+    <p>One verified reviewer matched to your qualification, and an administrator if you appeal a decision. Each copy is watermarked with the recipient&rsquo;s role and Telegram ID, cannot be forwarded, and is deleted after a decision or when the review time expires. We cannot prevent or recover a screenshot.</p>
+
+    <h2>Where it is stored</h2>
+    <p>Our servers are outside Nigeria, where data protection rules may differ from Nigerian law. The file you upload stays on Telegram&rsquo;s servers under Telegram&rsquo;s own privacy policy. We can delete our records and the copies we sent, but we cannot delete Telegram&rsquo;s copy.</p>
+
+    <h2>Your rights</h2>
+    <p>You may ask us to show, correct or delete your data, or withdraw consent. Send <strong>/withdraw</strong> and we will delete your name, folio number and our reference to your document. We keep a record that an application existed, with no personal details, so our re-application rules still work.</p>
+    <p>If your verification has already been approved, deleting your details also ends your group membership, because the folio number is the only record of why you are in a verified-only group. If a rejected application is not deleted sooner, we erase it 30 days after the decision.</p>
+
+    <h2>Automated decisions</h2>
+    <p>None. Every verification decision is made by a person.</p>
+
+    <div class="flag">
+      <strong>Two things to confirm before this goes live:</strong> who is named as the data controller, and the address for data requests. Both are yours to decide, and neither is in the bot&rsquo;s notice today.
+    </div>
+
+    <div class="meta">
+      This notice is also available in the bot: start <a href="https://t.me/ScrubGrantsBot">@ScrubGrantsBot</a> and tap &ldquo;Privacy policy&rdquo; at the consent step.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="shell">ScrubGrants &middot; for Nigerian doctors and dentists</div>
+</footer>
+
+</body>
+</html>
