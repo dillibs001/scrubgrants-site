@@ -5,5 +5,12 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // Attaching the domain here rather than in the dashboard: the record
+  // and the certificate are created on deploy, and the repo stays the
+  // record of where this site is served from.
+  "routes": [
+    { "pattern": "scrubgrants.com", "custom_domain": true },
+    { "pattern": "www.scrubgrants.com", "custom_domain": true }
+  ]
 }
