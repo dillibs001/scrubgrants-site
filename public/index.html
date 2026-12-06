@@ -200,6 +200,10 @@
   .joinform button:hover { background: #122615; }
   /* honeypot: real people never fill this, bots do */
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .joinnote {
+    margin: 16px 0 0; font-weight: 500; color: var(--sage-deep);
+    border-left: 3px solid var(--gold); padding-left: 12px;
+  }
   .signup .fine { font-size: .9rem; color: var(--quiet); margin-top: 16px; margin-bottom: 0; }
 
   footer { background: var(--forest); color: #AFC2AC; }
@@ -357,13 +361,15 @@
       <div class="rule"></div>
       <h2>Not on Telegram yet?</h2>
       <p>Leave your email and we will write when verification opens more widely, and when a new set of awards goes out. No more than that.</p>
-      <form class="joinform" method="POST" action="https://d24efcd9.sibforms.com/serve/MUIFAJuvx4633E5tiip5zQFBtaBE1uQ9fCGPPKOKHp-lQXPIaIe5tinTk2Wihm2apOlbofrRfaoenag3WGRUmkQan9F6_OScrYh_QlA_7sTfzMpyIhNEvWoPwzW0VdP3Ko7S0bCBBlC8WwG4qCv47mdx2RNFEijCuEPvpkNKBLeyU5Iva80P2j_m5vDzMXoZXuxgJLaQGRbxxnnxqw==" target="_blank">
+      <form class="joinform" id="joinform" method="POST" action="https://d24efcd9.sibforms.com/serve/MUIFAJuvx4633E5tiip5zQFBtaBE1uQ9fCGPPKOKHp-lQXPIaIe5tinTk2Wihm2apOlbofrRfaoenag3WGRUmkQan9F6_OScrYh_QlA_7sTfzMpyIhNEvWoPwzW0VdP3Ko7S0bCBBlC8WwG4qCv47mdx2RNFEijCuEPvpkNKBLeyU5Iva80P2j_m5vDzMXoZXuxgJLaQGRbxxnnxqw==">
         <input type="email" name="EMAIL" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address">
         <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="en">
         <input type="hidden" name="html_type" value="simple">
         <button type="submit">Keep me posted</button>
       </form>
+      <p class="joinnote" id="joinnote" hidden></p>
+      <iframe name="sgsink" class="hp" tabindex="-1" aria-hidden="true" title="Form response"></iframe>
       <p class="fine">Used only to tell you about ScrubGrants, and you can unsubscribe from any message. <a href="/privacy">Privacy notice</a>.</p>
     </div>
   </div>
@@ -386,5 +392,22 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var form = document.getElementById('joinform');
+  var note = document.getElementById('joinnote');
+  if (!form || !note) return;
+  // Only now that JS is running do we send the POST into the hidden
+  // frame; Brevo replies with JSON, which no visitor should ever read.
+  form.target = 'sgsink';
+  form.addEventListener('submit', function () {
+    if (!form.checkValidity()) return;
+    note.textContent = 'Almost there. Check your email and click the link to confirm.';
+    note.hidden = false;
+    var btn = form.querySelector('button');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sent'; }
+  });
+})();
+</script>
 </body>
 </html>
