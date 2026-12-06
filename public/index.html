@@ -179,6 +179,29 @@
   }
   .btn:hover { background: #122615; color: #fff; }
 
+  /* email signup, for people not on Telegram yet */
+  .signup .wrap { max-width: 620px; }
+  .signup h2 { margin-bottom: 12px; }
+  .signup > .shell > .wrap > p { margin-bottom: 22px; }
+  .joinform { display: flex; gap: 10px; flex-wrap: wrap; }
+  .joinform input[type="email"] {
+    flex: 1 1 250px; min-width: 0; font: inherit; color: var(--ink);
+    background: var(--paper); border: 1.5px solid var(--line);
+    border-radius: 0; padding: 14px 16px;
+  }
+  .joinform input[type="email"]:focus {
+    outline: 2px solid var(--sage-deep); outline-offset: -2px; border-color: var(--sage-deep);
+  }
+  .joinform button {
+    font-family: Figtree, sans-serif; font-weight: 700; font-size: 1rem;
+    background: var(--forest); color: #fff; border: 0;
+    padding: 14px 30px; cursor: pointer; white-space: nowrap;
+  }
+  .joinform button:hover { background: #122615; }
+  /* honeypot: real people never fill this, bots do */
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .signup .fine { font-size: .9rem; color: var(--quiet); margin-top: 16px; margin-bottom: 0; }
+
   footer { background: var(--forest); color: #AFC2AC; }
   footer .shell {
     padding-block: 34px 46px; display: flex; justify-content: space-between;
@@ -324,6 +347,24 @@
       <div class="q"><h3>I am a medical student. Can I join?</h3><p>Not yet. Verification needs an MDCN folio number, which you receive on registration. Come back once you have one.</p></div>
       <div class="q"><h3>What if a deadline is wrong?</h3><p>Tell us in the group. We re-check the award against the source and correct the original post rather than publishing a new one.</p></div>
       <div class="q"><h3>Can I leave?</h3><p>Yes. Leave the group whenever you like, and ask for your details to be erased.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream signup">
+  <div class="shell">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2>Not on Telegram yet?</h2>
+      <p>Leave your email and we will write when verification opens more widely, and when a new set of awards goes out. No more than that.</p>
+      <form class="joinform" method="POST" action="https://d24efcd9.sibforms.com/serve/MUIFAJuvx4633E5tiip5zQFBtaBE1uQ9fCGPPKOKHp-lQXPIaIe5tinTk2Wihm2apOlbofrRfaoenag3WGRUmkQan9F6_OScrYh_QlA_7sTfzMpyIhNEvWoPwzW0VdP3Ko7S0bCBBlC8WwG4qCv47mdx2RNFEijCuEPvpkNKBLeyU5Iva80P2j_m5vDzMXoZXuxgJLaQGRbxxnnxqw==" target="_blank">
+        <input type="email" name="EMAIL" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address">
+        <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit">Keep me posted</button>
+      </form>
+      <p class="fine">Used only to tell you about ScrubGrants, and you can unsubscribe from any message. <a href="/privacy">Privacy notice</a>.</p>
     </div>
   </div>
 </section>
